@@ -1,40 +1,120 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Raspberry Pi Connection Monitor
 
-## Getting Started
+A real-time web application that monitors the connection status of your Raspberry Pi and displays its hosted content when connected.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- 🔄 **Real-time Monitoring**: Continuously checks connection to your Raspberry Pi
+- 📊 **Connection Status**: Visual indicators for connected/disconnected states
+- 🔔 **Notifications**: Audio and visual alerts when connection status changes
+- 📈 **Connection History**: Track uptime, downtime, and connection statistics
+- ⚙️ **Configurable Settings**: Customize Pi URL and check intervals
+- 🌙 **Dark Mode Support**: Automatic dark/light theme switching
+- 📱 **Responsive Design**: Works on desktop and mobile devices
+
+## Quick Start
+
+1. **Install Dependencies**
+   ```bash
+   bun install
+   ```
+
+2. **Start Development Server**
+   ```bash
+   bun run dev
+   ```
+
+3. **Open in Browser**
+   Navigate to `http://localhost:3000`
+
+## Configuration
+
+### Default Settings
+- **Pi URL**: `http://raspberrypi.local:3000/`
+- **Check Interval**: 5 seconds
+
+### Customizing Settings
+1. Click the "Settings" button in the app
+2. Modify the Raspberry Pi URL if needed
+3. Adjust the check interval (1 second to 1 minute)
+4. Click "Save Settings"
+
+## How It Works
+
+### Connection Monitoring
+The app periodically sends HTTP requests to your Raspberry Pi's URL to check if it's reachable. When connected, it displays your Pi's content in an iframe.
+
+### Auto-Detection
+- Automatically detects when your Pi goes offline
+- Automatically reconnects when your Pi comes back online
+- Shows real-time status with visual indicators
+
+### Notifications
+- **Visual**: Toast notifications appear when connection status changes
+- **Audio**: Different tones for connection/disconnection events
+- **Auto-dismiss**: Notifications disappear after 5 seconds
+
+### History Tracking
+- Records all connection events
+- Calculates uptime/downtime statistics
+- Shows longest connection streaks
+- Stores data locally in your browser
+
+## Troubleshooting
+
+### Common Issues
+
+1. **Can't Connect to Pi**
+   - Ensure both devices are on the same network
+   - Verify the Pi's web server is running on port 3000
+   - Check if the Pi URL is correct in settings
+   - Try accessing the Pi URL directly in your browser
+
+2. **CORS Errors**
+   - Your Pi's web server needs to allow cross-origin requests
+   - Add appropriate CORS headers to your Pi's server
+
+3. **Network Issues**
+   - Check your network firewall settings
+   - Ensure the Pi has a stable network connection
+   - Try using the Pi's IP address instead of hostname
+
+### Pi Server Requirements
+
+Your Raspberry Pi should be running a web server that:
+- Serves content on port 3000 (or your configured port)
+- Allows cross-origin requests (CORS)
+- Returns proper HTTP status codes
+
+## Development
+
+### Project Structure
+```
+src/
+├── components/
+│   ├── RPiConnectionMonitor.tsx    # Main monitoring component
+│   ├── ConnectionSettings.tsx      # Settings panel
+│   ├── ConnectionNotification.tsx  # Notification system
+│   └── ConnectionHistory.tsx       # History and statistics
+├── utils/
+│   └── audioUtils.ts              # Audio notification utilities
+└── pages/
+    └── index.tsx                  # Main app page
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Technologies Used
+- **Next.js 15** - React framework
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Styling
+- **Web Audio API** - Sound notifications
+- **Local Storage** - Data persistence
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+### Building for Production
+```bash
+bun run build
+bun run start
+```
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+## License
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
-
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+MIT License - feel free to use and modify as needed!
