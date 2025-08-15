@@ -1,0 +1,17 @@
+# Ignore build outputs
+.next/
+out/
+dist/
+
+# Ignore node modules
+node_modules/
+
+# Ignore generated files
+*.generated.*
+*.min.*
+
+# Ignore specific files if needed
+# src/components/SomeComponent.tsx
+
+# Ignore TypeScript declaration files
+*.d.ts
